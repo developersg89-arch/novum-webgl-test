@@ -29,6 +29,10 @@ jobs:
           mkdir site
           unzip -q build.zip -d site
           touch site/.nojekyll
+          # Test page only: the default template hides its Unity logo when createUnityInstance resolves,
+          # which this game never reaches while it waits for login, so hide it once loading hits 100%.
+          sed -i 's|progressBarFull.style.width = 100 \* progress + "%";|progressBarFull.style.width = 100 * progress + "%"; if (progress >= 1) setTimeout(function () { loadingBar.style.display = "none"; }, 1500);|' site/index.html
+          grep -c 'loadingBar.style.display = "none"; }, 1500' site/index.html
           ls -la site site/Build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
