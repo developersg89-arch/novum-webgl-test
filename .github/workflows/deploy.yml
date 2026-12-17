@@ -1,10 +1,8 @@
 name: Deploy WebGL build to Pages
 
 # The Unity build is too big for git (data > 100 MB), so each build is a release asset (build.zip).
-# Publishing a release, or running this by hand, puts the newest release's build on GitHub Pages.
+# After uploading a new release, run this workflow (Actions tab, or `gh workflow run deploy.yml`) to put it on Pages.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
